@@ -184,7 +184,9 @@
         document.querySelectorAll(".quick button").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         quick = btn.dataset.q;
-        $("city").value = "";
+        if (quick === "all") {
+          ["city","tier","kind","cv","level","q"].forEach((id) => $(id).value = "");
+        }
         render();
       };
     });
